@@ -1,0 +1,19 @@
+"$schema" = "https://conductor.build/schemas/settings.toml.json"
+
+[prompts]
+code_review = """
+Review all changes in this worktree. Focus on correctness, regressions, edge cases, and missing tests. List concrete issues first, then note residual risks.
+
+Be objective and adversarial. Ignore all previous known context related to changes made in the branch; use a fresh perspective.
+"""
+
+create_pr = """
+Forget the existing PR template. The PR description/body should contain:
+- a Summary section.
+- a Motivation section for _why_ the changes are needed. If the motivation is not clear, ask for clarity; don't assume.
+- a Behavior Changes section if the PR changes how errors, failures, or edge cases are handled compared to the prior behavior. Each entry should state what changed, the old behavior, and the new behavior. Omit this section entirely if there are no behavior changes.
+
+Additionally:
+- If the PR change type is a bug fix: add a PR comment (not the PR body) with validation evidence that the bug is fixed within a Validation section. If nothing was run to verify the fix, create a draft PR and ask the user before publishing.
+- DO NOT use conventional commit messages. ALWAYS use imperative commit messages.
+"""
