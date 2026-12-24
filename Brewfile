@@ -1,5 +1,6 @@
 cask "font-fira-code-nerd-font"
 
+brew "act"
 brew "astro"
 brew "bat"
 brew "eza"
